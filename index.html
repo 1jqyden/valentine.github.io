@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>Will You Be My Valentine?</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: rgba(255, 107, 157, 0.3);
+        }
+
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            background: linear-gradient(135deg, #ffeef8 0%, #ffc4e1 25%, #ff9dc6 50%, #ff6b9d 75%, #ff1744 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            padding: 10px;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        .container {
+            text-align: center;
+            padding: 30px 20px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(255, 23, 68, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            max-width: 450px;
+            width: 100%;
+        }
+
+        .heart {
+            width: 30px;
+            height: 30px;
+            background: #ff1744;
+            position: relative;
+            transform: rotate(-45deg);
+            animation: heartbeat 1.5s ease-in-out infinite;
+            margin: 0 auto 20px;
+        }
+
+        .heart::before,
+        .heart::after {
+            content: "";
+            width: 30px;
+            height: 30px;
+            background: #ff1744;
+            border-radius: 50%;
+            position: absolute;
+        }
+
+        .heart::before {
+            top: -15px;
+            left: 0;
+        }
+
+        .heart::after {
+            left: 15px;
+            top: 0;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: rotate(-45deg) scale(1); }
+            25% { transform: rotate(-45deg) scale(1.1); }
+            50% { transform: rotate(-45deg) scale(1); }
+        }
+
+        h1 {
+            color: #fff;
+            font-size: 1.6em;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 8px rgba(255, 23, 68, 0.5);
+            font-weight: bold;
+            word-wrap: break-word;
+            line-height: 1.4;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 20px 50px;
+            font-size: 1.3em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            font-weight: bold;
+            transition: all 0.2s ease;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+            min-width: 150px;
+            min-height: 65px;
+            touch-action: manipulation;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        #yesBtn {
+            background: linear-gradient(135deg, #ff1744 0%, #ff4569 100%);
+            color: white;
+            border: 3px solid rgba(255, 255, 255, 0.4);
+        }
+
+        #noBtn {
+            background: rgba(255, 255, 255, 0.95);
+            color: #ff1744;
+            border: 3px solid rgba(255, 23, 68, 0.3);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .final-animation {
+            animation: celebrate 1s ease-in-out;
+        }
+
+        @keyframes celebrate {
+            0% { transform: scale(0); opacity: 0; }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .message {
+            color: #fff;
+            font-size: 1.3em;
+            margin-top: 20px;
+            text-shadow: 2px 2px 6px rgba(255, 23, 68, 0.4);
+        }
+
+        .falling-heart {
+            position: fixed;
+            width: 15px;
+            height: 15px;
+            background: #ff1744;
+            transform: rotate(-45deg);
+            animation: fall linear;
+            opacity: 0.8;
+            top: -50px;
+            pointer-events: none;
+        }
+
+        .falling-heart::before,
+        .falling-heart::after {
+            content: "";
+            width: 15px;
+            height: 15px;
+            background: #ff1744;
+            border-radius: 50%;
+            position: absolute;
+        }
+
+        .falling-heart::before {
+            top: -7.5px;
+            left: 0;
+        }
+
+        .falling-heart::after {
+            left: 7.5px;
+            top: 0;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(315deg);
+                opacity: 0;
+            }
+        }
+
+        .final-message {
+            font-size: 2em;
+            color: #fff;
+            text-shadow: 4px 4px 10px rgba(255, 23, 68, 0.6);
+            animation: pulse 2s ease-in-out infinite;
+            font-weight: bold;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .subtitle {
+            font-size: 1.1em;
+            color: #fff;
+            margin-top: 10px;
+            text-shadow: 2px 2px 6px rgba(255, 23, 68, 0.4);
+        }
+
+        .photo-gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+            padding: 15px;
+            animation: slideUp 1s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .photo-card {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            padding: 8px;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 8px;
+            display: block;
+        }
+
+        .love-letter {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+            box-shadow: 0 10px 40px rgba(255, 23, 68, 0.3);
+            animation: unfold 1.5s ease-out;
+            color: #333;
+            line-height: 1.6;
+            font-size: 0.95em;
+        }
+
+        @keyframes unfold {
+            from {
+                transform: scaleY(0);
+                opacity: 0;
+            }
+            to {
+                transform: scaleY(1);
+                opacity: 1;
+            }
+        }
+
+        .love-letter h3 {
+            color: #ff1744;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .love-letter p {
+            text-align: left;
+            margin-bottom: 10px;
+        }
+
+        .floating-compliment {
+            position: fixed;
+            color: #fff;
+            font-size: 1.1em;
+            background: rgba(255, 23, 68, 0.9);
+            padding: 15px 25px;
+            border-radius: 50px;
+            box-shadow: 0 5px 20px rgba(255, 23, 68, 0.4);
+            animation: floatUp 4s ease-out forwards;
+            pointer-events: none;
+            font-weight: bold;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            z-index: 1000;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateX(-50%) translateY(0) scale(0);
+                opacity: 0;
+            }
+            10% {
+                transform: translateX(-50%) translateY(-20px) scale(1);
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateX(-50%) translateY(-200px) scale(0.8);
+                opacity: 0;
+            }
+        }
+
+        .music-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border: 2px solid rgba(255, 23, 68, 0.3);
+            border-radius: 50%;
+            width: 55px;
+            height: 55px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            -webkit-appearance: none;
+            appearance: none;
+            touch-action: manipulation;
+        }
+
+        .music-toggle:active {
+            transform: scale(0.95);
+        }
+
+        /* Mobile specific styles */
+        @media (max-width: 600px) {
+            .container {
+                padding: 25px 15px;
+            }
+
+            h1 {
+                font-size: 1.3em;
+            }
+
+            button {
+                font-size: 1.2em;
+                padding: 18px 40px;
+                min-height: 60px;
+            }
+
+            .final-message {
+                font-size: 1.6em;
+            }
+
+            .subtitle {
+                font-size: 1em;
+            }
+
+            .photo-card img {
+                height: 100px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="music-toggle" id="musicToggle">🔇</div>
+    <audio id="bgMusic" loop>
+        <source src="https://files.freemusicarchive.org/storage-freemusicarchive-org/music/no_curator/Kevin_MacLeod/Impact/Kevin_MacLeod_-_Wallpaper.mp3" type="audio/mpeg">
+    </audio>
+    
+    <div class="container" id="mainContainer">
+        <div class="heart"></div>
+        <h1 id="question">Hi Madisyn, Will You Be My Valentine?</h1>
+        <div class="buttons" id="buttonContainer">
+            <button id="yesBtn">Yes!</button>
+            <button id="noBtn">No</button>
+        </div>
+        <p class="message" id="message"></p>
+    </div>
+
+    <script>
+        // Global variables
+        var clickCount = 0;
+        var musicPlaying = false;
+
+        var compliments = [
+            "You're absolutely stunning",
+            "Your smile lights up my world",
+            "You make every day better",
+            "I'm so lucky to have you",
+            "You're my favorite person",
+            "You're incredibly beautiful",
+            "I love everything about you",
+            "You're perfect to me",
+            "My heart is yours",
+            "You're my dream come true"
+        ];
+
+        var confirmationMessages = [
+            "Are you sure?",
+            "Are you really sure?",
+            "Like... really really sure?",
+            "One more time... are you absolutely sure?",
+            "Last chance to reconsider... are you sure?"
+        ];
+
+        // Wait for DOM to be ready
+        document.addEventListener('DOMContentLoaded', function() {
+            var yesBtn = document.getElementById('yesBtn');
+            var noBtn = document.getElementById('noBtn');
+            var musicToggle = document.getElementById('musicToggle');
+
+            // Add click handlers
+            if (yesBtn) {
+                yesBtn.addEventListener('click', handleYesClick, false);
+                yesBtn.addEventListener('touchend', handleYesClick, false);
+            }
+
+            if (noBtn) {
+                noBtn.addEventListener('click', handleNoClick, false);
+                noBtn.addEventListener('touchend', handleNoClick, false);
+            }
+
+            if (musicToggle) {
+                musicToggle.addEventListener('click', toggleMusic, false);
+                musicToggle.addEventListener('touchend', toggleMusic, false);
+            }
+        });
+
+        function toggleMusic(e) {
+            if (e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+            
+            var bgMusic = document.getElementById('bgMusic');
+            var musicToggle = document.getElementById('musicToggle');
+            
+            if (musicPlaying) {
+                bgMusic.pause();
+                musicToggle.textContent = '🔇';
+                musicPlaying = false;
+            } else {
+                var playPromise = bgMusic.play();
+                if (playPromise !== undefined) {
+                    playPromise.then(function() {
+                        musicToggle.textContent = '🔊';
+                        musicPlaying = true;
+                    }).catch(function(error) {
+                        console.log('Music play prevented:', error);
+                    });
+                }
+            }
+        }
+
+        function handleYesClick(e) {
+            if (e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+
+            var bgMusic = document.getElementById('bgMusic');
+            var musicToggle = document.getElementById('musicToggle');
+            var noBtn = document.getElementById('noBtn');
+            var question = document.getElementById('question');
+            
+            // Start music on first interaction
+            if (!musicPlaying) {
+                var playPromise = bgMusic.play();
+                if (playPromise !== undefined) {
+                    playPromise.then(function() {
+                        musicToggle.textContent = '🔊';
+                        musicPlaying = true;
+                    }).catch(function(error) {
+                        console.log('Music autoplay prevented:', error);
+                    });
+                }
+            }
+            
+            if (clickCount === 0) {
+                // First yes click - hide no button
+                noBtn.classList.add('hidden');
+                clickCount++;
+                question.textContent = confirmationMessages[0];
+                setTimeout(showCompliment, 500);
+            } else if (clickCount < 5) {
+                // Clicks 2-4
+                clickCount++;
+                question.textContent = confirmationMessages[clickCount - 1];
+                setTimeout(showCompliment, 500);
+            } else {
+                // 5th click - final animation
+                showFinalAnimation();
+            }
+        }
+
+        function handleNoClick(e) {
+            if (e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+
+            var bgMusic = document.getElementById('bgMusic');
+            var musicToggle = document.getElementById('musicToggle');
+            var noBtn = document.getElementById('noBtn');
+            var question = document.getElementById('question');
+            
+            // Start music on first interaction
+            if (!musicPlaying) {
+                var playPromise = bgMusic.play();
+                if (playPromise !== undefined) {
+                    playPromise.then(function() {
+                        musicToggle.textContent = '🔊';
+                        musicPlaying = true;
+                    }).catch(function(error) {
+                        console.log('Music autoplay prevented:', error);
+                    });
+                }
+            }
+            
+            // Clicking no makes it disappear and forces yes
+            noBtn.classList.add('hidden');
+            question.textContent = confirmationMessages[0];
+            clickCount = 1;
+        }
+
+        function showCompliment() {
+            var compliment = document.createElement('div');
+            compliment.classList.add('floating-compliment');
+            compliment.textContent = compliments[Math.floor(Math.random() * compliments.length)];
+            compliment.style.top = (window.innerHeight - 100) + 'px';
+            document.body.appendChild(compliment);
+
+            setTimeout(function() {
+                compliment.remove();
+            }, 4000);
+        }
+
+        function showFinalAnimation() {
+            var mainContainer = document.getElementById('mainContainer');
+            mainContainer.classList.add('final-animation');
+            
+            // Create falling hearts
+            for (var i = 0; i < 30; i++) {
+                createFallingHeart();
+            }
+            
+            // Continue creating hearts every 300ms for ongoing effect
+            setInterval(function() {
+                createFallingHeart();
+            }, 300);
+
+            // Show final message with love letter and photo gallery
+            mainContainer.innerHTML = '<div class="heart"></div>' +
+                '<h1 class="final-message">Yaayyy!</h1>' +
+                '<h2 class="subtitle">I love you so much!</h2>' +
+                '<h2 class="subtitle">Happy 2 months (soon) gorgeous!</h2>' +
+                '<div class="love-letter">' +
+                    '<h3>Madisyn,</h3>' +
+                    '<p>Ever since the day I met you I\'ve loved you, you are a dream come true honestly Madisyn, ' +
+                    'the last two months (almost) I\'ve spent with you have been the happiest time of my life, ' +
+                    'your laugh makes my day, your smile, your voice, everything. I can\'t wait to shape the ' +
+                    'future with you.</p>' +
+                '</div>' +
+                '<div class="photo-gallery">' +
+                    '<div class="photo-card">' +
+                        '<img src="https://i.imgur.com/VSb4m57.png" alt="Our Memory">' +
+                    '</div>' +
+                    '<div class="photo-card">' +
+                        '<img src="https://i.imgur.com/Jyr6q1m.png" alt="Our Memory">' +
+                    '</div>' +
+                '</div>';
+        }
+
+        function createFallingHeart() {
+            var heart = document.createElement('div');
+            heart.classList.add('falling-heart');
+            var size = Math.random() * 10 + 10;
+            heart.style.width = size + 'px';
+            heart.style.height = size + 'px';
+            heart.style.left = (Math.random() * 100) + 'vw';
+            heart.style.top = '-50px';
+            heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+            
+            var beforeAfterSize = size + 'px';
+            var beforeTop = -(size / 2) + 'px';
+            var afterLeft = (size / 2) + 'px';
+            
+            var style = document.createElement('style');
+            var id = 'heart-' + Math.random().toString(36).substr(2, 9);
+            heart.id = id;
+            style.textContent = 
+                '#' + id + '::before {' +
+                    'width: ' + beforeAfterSize + ';' +
+                    'height: ' + beforeAfterSize + ';' +
+                    'top: ' + beforeTop + ';' +
+                '}' +
+                '#' + id + '::after {' +
+                    'width: ' + beforeAfterSize + ';' +
+                    'height: ' + beforeAfterSize + ';' +
+                    'left: ' + afterLeft + ';' +
+                '}';
+            document.head.appendChild(style);
+            
+            document.body.appendChild(heart);
+
+            setTimeout(function() {
+                heart.remove();
+                style.remove();
+            }, 6000);
+        }
+    </script>
+</body>
+</html>
